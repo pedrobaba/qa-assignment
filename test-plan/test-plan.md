@@ -205,7 +205,8 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The badge always matches the number of items added. The Remove button works, and the cart lists exactly the items you added.
 
-**Actual result:** standard_user: add and remove work, and the badge matches the cart. problem_user: (product names) cannot be added in Chrome or Edge, even in a private window. 
+**Actual result:** The standard_user: add and remove work, and the badge matches the cart. problem_user: (Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket, Test.allTheThings() T-Shirt (Red)) cannot be added in Chrome or Edge, even in a private window.
+
 
 
 **Evidence:** bug-03-add-to-cart-fails.mp4

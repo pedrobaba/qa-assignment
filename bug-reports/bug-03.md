@@ -13,6 +13,6 @@
 
 **Expected result:** Every product is added and its button changes to **Remove**.
 
-**Actual result:** standard_user: add and remove work, and the badge matches the cart. problem_user: (product names) cannot be added in Chrome or Edge, even in a private window. 
+**Actual result:** standard_user: add and remove work, and the badge matches the cart. problem_user: (Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket, Test.allTheThings() T-Shirt (Red)) cannot be added in Chrome or Edge, even in a private window. 
 
 **Evidence:** bug-03-add-to-cart-fails.png

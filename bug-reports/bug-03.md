@@ -13,8 +13,6 @@
 
 **Expected result:** Every product is added and its button changes to **Remove**.
 
-**Actual result:** (list the products that stay on "Add to cart", and the badge number)
-
-**Impact:** Users can't buy those products, so sales are lost.
+**Actual result:** standard_user: add and remove work, and the badge matches the cart. problem_user: (product names) cannot be added in Chrome or Edge, even in a private window. 
 
 **Evidence:** bug-03-add-to-cart-fails.png

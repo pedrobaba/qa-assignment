@@ -1,4 +1,4 @@
-### BUG-05
+### BUG-06
 
 **Title:** Checkout can be completed with an empty cart
 

@@ -80,18 +80,21 @@ Password for all accounts: `secret_sauce`
 
 ### Test Case Summary
 
+### Test Case Summary
+
 | ID | Title | Area | Priority | Status |
 |----|-------|------|----------|--------|
-| TC-01 | Login with valid credentials | Login | High | Not run yet |
-| TC-02 | Login with locked-out user | Login | High | Not run yet |
-| TC-03 | Login with empty fields and wrong password | Login | Medium | Not run yet |
-| TC-04 | Sort products by price and name | Products | Medium | Not run yet |
-| TC-05 | Add and remove items from the cart | Cart | High | Not run yet |
-| TC-06 | Complete checkout with valid details | Checkout | High | Not run yet |
-| TC-07 | Checkout with missing information | Checkout | Medium | Not run yet |
-| TC-08 | Page load time with performance_glitch_user | Performance | Low | Not run yet |
-| TC-09 | Logout | Logout | Medium | Not run yet |
-| TC-10 | Main flow on Firefox and iPhone Safari | Cross-browser | Medium | Not run yet |
+| TC-01 | Login with valid credentials | Login | High | Pass |
+| TC-02 | Login with locked-out user | Login | High | Pass |
+| TC-03 | Login with empty fields and wrong password | Login | Medium | Pass |
+| TC-04 | Sort products by price and name | Products | Medium | Fail |
+| TC-05 | Add and remove items from the cart | Cart | High | Fail |
+| TC-06 | Complete checkout with valid details | Checkout | High | Pass |
+| TC-07 | Checkout with missing information | Checkout | Medium | Fail |
+| TC-08 | Page load time with performance_glitch_user | Performance | Low | Fail |
+| TC-09 | Logout | Logout | Medium | Pass |
+| TC-10 | Main flow on Firefox and iPhone Safari | Cross-browser | Medium | Pass |
+| TC-11 | Checkout with an empty cart | Checkout | Medium | Fail |
 
 ---
 
@@ -109,9 +112,9 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The user lands on the Products page and 6 products are displayed.
 
-**Actual result:**
+**Actual result:** The product page opened and 6 products displayed 
 
-**Status:** Not run yet
+**Status:** Pass
 
 **Linked bug:** None
 
@@ -131,9 +134,9 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The user stays on the login page and an error message says the user has been locked out.
 
-**Actual result:**
+**Actual result:** The Login page stays open with a error "Epic sadface: Sorry, this user has been locked out." displaying.
 
-**Status:** Not run yet
+**Status:** Pass
 
 **Linked bug:** None
 
@@ -153,9 +156,9 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The user is not logged in each time. A clear error message is shown for each case (username required, password required, and credentials do not match).
 
-**Actual result:**
+**Actual result:** The user not logged in and error "Epic sadface: Username and password do not match any user in this service" displaying.
 
-**Status:** Not run yet
+**Status:** Pass
 
 **Linked bug:** None
 
@@ -176,11 +179,13 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The products reorder correctly each time, and every product keeps the correct name, image, and price.
 
-**Actual result:**
+**Actual result:** The product order does not change when selecting Name (Z to A), Price (low to high), or Price (high to low).
 
-**Status:** Not run yet
+**Evidence:** bug-01-sort-no-effect.mp4, bug-01-sort-no-effect.png
 
-**Linked bug:**
+**Status:** standard_user / secret_sauce (Pass), problem_user / secret_sauce(Fail)
+
+**Linked bug:** BUG-01, BUG-02
 
 ---
 
@@ -200,11 +205,14 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The badge always matches the number of items added. The Remove button works, and the cart lists exactly the items you added.
 
-**Actual result:**
+**Actual result:** standard_user: add and remove work, and the badge matches the cart. problem_user: (product names) cannot be added in Chrome or Edge, even in a private window. 
 
-**Status:** Not run yet
 
-**Linked bug:**
+**Evidence:** bug-03-add-to-cart-fails.mp4
+
+**Status:** Fail
+
+**Linked bug:** BUG-03
 
 ---
 
@@ -224,11 +232,11 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The overview shows the right items and a correct total. After Finish, the confirmation page says the order is complete and the cart is empty.
 
-**Actual result:**
+**Actual result:** Checkout completed with valid details. The overview showed (items and totals, correct or not). After Finish, the confirmation page displayed "Thank you for your order!".
 
-**Status:** Not run yet
+**Status:** Pass 
 
-**Linked bug:**
+**Linked bug:** None 
 
 ---
 
@@ -247,11 +255,13 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** A clear error appears for each missing field, and the user cannot continue until all fields are filled. Each field keeps exactly what was typed.
 
-**Actual result:**
+**Actual result:** standard_user: error messages shown for missing fields and the form accepts input normally. problem_user: typing in Last Name writes into the First Name field and Last Name stays empty, so the form can't be completed. Same result in Chrome and Edge.
 
-**Status:** Not run yet
+**Evidence:** bug-04-lastname-overwrites-firstname.mp4
 
-**Linked bug:**
+**Status:** Fail
+
+**Linked bug:** BUG-04
 
 ---
 
@@ -269,11 +279,13 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** Login and each page load within a reasonable time (a few seconds), and the full flow still works even when it is slower.
 
-**Actual result:**
+**Actual result:** Measured with a phone stopwatch (approximate). standard_user: Products page loaded in about 2.15 seconds after clicking Login. performance_glitch_user: about 8.12 seconds, roughly 4 times slower. Other actions (add to cart, sorting, checkout, logout) showed no noticeable delay, and the full flow completed.
 
-**Status:** Not run yet
 
-**Linked bug:**
+
+**Status:** Fail
+
+**Linked bug:** BUG-05
 
 ### TC-09: Logout
 
@@ -289,11 +301,11 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The user returns to the login page and cannot see the Products page without logging in again.
 
-**Actual result:**
+**Actual result:** After logging out as standard_user and pressing the browser Back button, the login page was shown with the message "Epic sadface: You can only access '/inventory.html' when you are logged in." The Products page was not visible. Opening the inventory URL directly while logged out showed the same message.
 
-**Status:** Not run yet
+**Status:** Pass
 
-**Linked bug:**
+**Linked bug:** None
 
 ---
 
@@ -311,11 +323,31 @@ Password for all accounts: `secret_sauce`
 
 **Expected result:** The flow works the same and the layout is usable in both browsers.
 
-**Actual result:**
+**Actual result:** Logged in as standard_user, added an item to the cart, and completed checkout in Firefox (Windows 11) and in Safari on iPhone XS Max. The flow worked in both, and the layout and behavior matched Chrome. No differences found.
 
-**Status:** Not run yet
+**Status:** Pass
 
-**Linked bug:**
+**Linked bug:** None
+
+### TC-11: Checkout with an empty cart
+
+- **Area:** Checkout
+- **Priority:** Medium
+- **Test data:** standard_user / secret_sauce
+- **Preconditions:** Logged in with an empty cart
+
+**Steps:**
+1. Click the cart icon.
+2. Click **Checkout**.
+3. Enter the checkout information and click **Continue**.
+
+**Expected result:** The user can't proceed to checkout with an empty cart.
+
+**Actual result:** **Actual result:** The checkout overview opens with no items and $0.00 totals. Clicking Finish shows the "Thank you for your order!" confirmation, so an empty order is accepted.
+
+**Status:** Fail
+
+**Linked bug:** BUG-06
 
 ## 8. Risk Assessment
 

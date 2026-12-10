@@ -1,8 +1,11 @@
-### BUG-02: All products show the same image for problem_user
+### BUG-02
+
+**Title:** All products show the same image for problem_user
 
 - **User:** problem_user
 - **Severity:** Medium
 - **Environment:** Windows 11, Chrome and Edge (latest)
+- **Linked test case:** TC-04
 
 **Steps to reproduce:**
 1. Log in as `problem_user` / `secret_sauce`

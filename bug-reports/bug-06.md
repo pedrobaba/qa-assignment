@@ -5,7 +5,7 @@
 - **User:** standard_user
 - **Severity:** Medium
 - **Environment:** Windows 11, Chrome (latest)
-- **Testing Strategy:** Exploratory testing 
+- **Linked test case:** Found during exploratory testing (see TC-11)
 
 **Steps to reproduce:**
 1. Log in as `standard_user` / `secret_sauce`

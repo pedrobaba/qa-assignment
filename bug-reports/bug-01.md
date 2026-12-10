@@ -19,4 +19,4 @@
 
 **Impact:** Users can't sort the catalog, which makes it harder to find products.
 
-**Evidence:** bug-01-sort-no-effect.png
+**Evidence:** bug-01-sort-no-effect.mp4, bug-01-sort-no-effect.png
